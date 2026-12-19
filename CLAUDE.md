@@ -1,12 +1,15 @@
-# token-widget — project rules
+# token-widget project rules
 
-Goal: (one line — what this project does and for whom)
+Goal: a SwiftBar menu bar widget that shows Suvrajeet's Claude tokens today and in total, by model and by project.
 
-## Run & test
-- Run: (fill in)
-- Test: (fill in)
+## Run and test
+- Run: `./widget.py` prints the menu exactly as SwiftBar shows it.
+- Test: `/usr/bin/python3 test_widget.py`
+- Install or update the menu bar copy: `./install.sh`
 
 ## Rules
-- Small steps. After each working step: run it, test it, commit.
-- Secrets go in .env only (git-ignored). List variable names in .env.example.
-- Ask before adding a big dependency or framework.
+- Keep it one file of Python 3.9 standard library. SwiftBar runs it with the system `/usr/bin/python3`, so no pip packages.
+- Read-only: never write to `~/.claude` or `~/.hermes`. The only file the widget writes is the ledger in `~/.local/share/token-widget`.
+- The ledger stores raw folder paths, not project names, so a change to `project()` also renames old days.
+- Small steps. After each working step, run the test, run `./widget.py`, then commit.
+- Secrets go in .env only, and this project needs none.
