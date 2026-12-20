@@ -1,15 +1,17 @@
 # token-widget
 
-A menu bar widget that shows how many Claude tokens you used today and in total. The menu lists the totals by model and by project.
+A menu bar widget that shows how many AI coding tokens you used today and in total, across Claude Code, Codex, Antigravity and Hermes. The menu lists the totals by model and by project.
 
 ## What it counts
 
 - Claude Code sessions, from the logs in `~/.claude/projects`. That includes the terminal and the desktop app's Code tab.
 - Hermes, from its database in `~/.hermes/state.db`.
+- Codex, from its session logs in `~/.codex/sessions`.
+- Antigravity (`agy`), from its chat logs in `~/.gemini/antigravity-cli`.
 - Tokens are new work: input, output, and text newly written to the prompt cache.
-- Cache re-reads get their own grey line and stay out of the totals. Claude re-reads its context on every reply, so counting re-reads would make the totals 10 to 50 times larger.
+- Cache re-reads get their own grey line and stay out of the totals. Each AI re-reads its context on every reply, so counting re-reads would make the totals 10 to 50 times larger.
 
-Chats on claude.ai, ChatGPT and Grok keep no token counts on this Mac, so the widget cannot see them.
+Grok and chats on claude.ai and ChatGPT keep no token counts on this Mac, so the widget cannot see them. The menu says so at the bottom.
 
 ## Install
 
