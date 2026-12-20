@@ -96,7 +96,7 @@ def totals(today=None):
     rows = [(d, k, n) for d, v in ledger.items() if d < today for k, n in v.items()]
     rows += [(today, k, n) for k, n in live.get(today, {}).items()] + hermes()
 
-    t = {"today": 0, "all": 0, "cache_today": 0, "cache_all": 0,
+    t = {"today": 0, "all": 0, "cache_today": 0, "cache_all": 0, "since": min([d for d, _, _ in rows] or [today]),
          "models": defaultdict(lambda: [0, 0]), "projects": defaultdict(lambda: [0, 0])}
     for day, k, n in rows:
         platform, model, cwd, kind = k.split("\t")
@@ -133,9 +133,10 @@ def render(t):
             lines.append(f"{name.ljust(width)}  today {fmt(day):>6}  ·  all {fmt(total):>6} | font=Menlo size=12")
         return lines
 
-    return [f"{fmt(t['today'])} today | sfimage=flame.fill",
+    since = datetime.fromisoformat(t["since"]).strftime("%b %-d")
+    return [f"{fmt(t['today'])} today · {fmt(t['all'])} total | sfimage=flame.fill",
             "---",
-            f"Today: {fmt(t['today'])} tokens  ·  All time: {fmt(t['all'])}",
+            f"Today: {fmt(t['today'])} tokens  ·  All time since {since}: {fmt(t['all'])}",
             f"Re-read from cache (not counted): today {fmt(t['cache_today'])} · all {fmt(t['cache_all'])}"
             " | size=11 color=gray",
             *table("By model", t["models"]),

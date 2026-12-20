@@ -57,5 +57,6 @@ assert widget.project("/private/tmp/abc") == "scratch"
 assert widget.fmt(950) == "950" and widget.fmt(1_250_000) == "1.2M"
 assert widget.pretty("claude-sonnet-5-20260101") == "Sonnet 5"
 out = widget.render(widget.totals("2026-12-20"))
-assert out[0].startswith("121 today")
+assert out[0].startswith("121 today · 236 total"), out[0]
+assert "since Dec 18: 236" in out[2], out[2]
 print("all checks passed")
