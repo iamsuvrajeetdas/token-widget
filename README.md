@@ -2,6 +2,19 @@
 
 A menu bar widget that shows how many AI coding tokens you used today and in total, across Claude Code, Codex, Antigravity and Hermes. The menu lists the totals by model and by project.
 
+## How it works
+
+```mermaid
+flowchart LR
+  A[Claude Code logs] --> W[widget.py]
+  B[Codex logs] --> W
+  C[Antigravity logs] --> W
+  D[Hermes database] --> W
+  W --> L[(ledger.json: saved daily totals)]
+  L --> W
+  W --> M[Menu bar flame icon via SwiftBar]
+```
+
 ## What it counts
 
 - Claude Code sessions, from the logs in `~/.claude/projects`. That includes the terminal and the desktop app's Code tab.
